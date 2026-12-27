@@ -38,6 +38,24 @@
     },
     "warnings": ["Unknown MECP event code \"T99\"."]
   },
+  "private_use_example": {
+    "raw": "MECP/1/M01 U04 rem needs help",
+    "decoded": {
+      "valid": true,
+      "severity": 1,
+      "codes": ["M01", "U04"],
+      "category": "M",
+      "details": "rem needs help",
+      "raw": "MECP/1/M01 U04 rem needs help",
+      "byte_length": 29,
+      "code_details": [
+        { "code": "M01", "category": "M", "label": "Injury", "known": true },
+        { "code": "U04", "category": "U", "label": "U04", "known": false }
+      ],
+      "extras": { "app_designator": "rem", "references": [] },
+      "warnings": []
+    }
+  },
   "invalid_examples": [
     {
       "raw": "Bridge closed near rally point",
