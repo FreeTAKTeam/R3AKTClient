@@ -1098,7 +1098,11 @@ pub fn expand_inbound_event_content(body: &str) -> String {
     let trimmed = body.trim();
     if trimmed.starts_with("MECP/") {
         trimmed.to_string()
-    } else if is_compact_mecp_code(trimmed) {
+    } else if trimmed
+        .split_whitespace()
+        .next()
+        .is_some_and(is_compact_mecp_code)
+    {
         format!("MECP/2/{trimmed}")
     } else {
         body.to_string()
@@ -1132,10 +1136,10 @@ pub fn decide_inbound_apply(plan: &PayloadPlan) -> InboundApplyDecision {
 
 fn is_compact_mecp_code(value: &str) -> bool {
     let bytes = value.as_bytes();
-    bytes.len() >= 3
-        && bytes.len() <= 8
+    bytes.len() == 3
         && bytes[0].is_ascii_alphabetic()
-        && bytes[1..].iter().all(u8::is_ascii_alphanumeric)
+        && bytes[1].is_ascii_digit()
+        && bytes[2].is_ascii_digit()
 }
 
 #[cfg(test)]
@@ -1397,6 +1401,26 @@ mod tests {
                 .as_deref(),
             Some("mission.registry.telemetry.upsert")
         );
+    }
+
+    #[test]
+    fn event_content_survives_the_round_trip_in_fixtures() {
+        let fixture = fixture("event");
+        for case in fixture["round_trips"].as_array().expect("round trips") {
+            let content = case["content"].as_str().expect("content");
+            let plan = build_event_replication_payload(&EventPayloadInput {
+                uid: "evt-1".to_string(),
+                mission_uid: "mission-1".to_string(),
+                content: content.to_string(),
+                topics: Vec::new(),
+            })
+            .expect("event");
+            assert_eq!(plan.body_text(), case["body"].as_str());
+            assert_eq!(
+                plan.body_text().map(expand_inbound_event_content),
+                Some(content.to_string())
+            );
+        }
     }
 
     fn peers_from_fixture(value: &JsonValue) -> Vec<ReplicationPeer> {

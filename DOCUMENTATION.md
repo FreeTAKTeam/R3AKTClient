@@ -738,6 +738,39 @@ Next recommended step:
 
 - close the other MECP v1.6.0 gaps (durations, punctuation boundaries)
 
+### 2026-12-27 - Session 010
+
+Milestone:
+
+- none; maintenance fix after P7
+
+Objective:
+
+- stop inbound severity-2 events with details from losing their `MECP/2/` prefix
+
+Files touched:
+
+- `crates/r3akt-replication-core/src/lib.rs`
+- `fixtures/rem/replication/event_mecp_payload.json`
+- `CHANGELOG.md`
+- `DOCUMENTATION.md`
+
+Outcome:
+
+- `expand_inbound_event_content` now checks the first token for a letter and two
+  digits, as REM's `expand_event_wire_content` does
+- the bytes sent are unchanged
+- plain text that starts with a code-shaped word, such as `B52 seen`, is still
+  read as MECP, because the compact wire form cannot tell them apart
+
+Validation:
+
+- see `2026-12-27` in the validation history
+
+Next recommended step:
+
+- close the other MECP v1.6.0 gaps (durations, punctuation boundaries)
+
 ---
 
 ## Decision log
@@ -1008,7 +1041,7 @@ Notes:
 
 Milestone:
 
-- maintenance: MECP private-use codes
+- maintenance: MECP private-use codes, and inbound MECP prefix (separate runs)
 
 Commands:
 

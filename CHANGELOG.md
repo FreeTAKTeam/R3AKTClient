@@ -32,6 +32,10 @@ The format is intentionally small. Each release entry must include:
   unknown but well-formed code, is now valid and keeps its severity and codes.
   `U` codes give no unknown-code warning; other unknown codes still do.
   `fixtures/rch/mission/mecp_structured_event.json` covers this.
+- `r3akt-replication-core`: `expand_inbound_event_content` restores the
+  `MECP/2/` prefix when details or more codes follow the first code, and no
+  longer adds it to plain words such as `Fire`. This matches REM; sent bytes are
+  unchanged. `fixtures/rem/replication/event_mecp_payload.json` covers this.
 
 ### Compatibility
 
