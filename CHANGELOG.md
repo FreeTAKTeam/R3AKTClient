@@ -23,6 +23,16 @@ The format is intentionally small. Each release entry must include:
 - REM and RCH local path dependency rehearsal guidance.
 - Versioning, compatibility, and adoption policies for future tags.
 
+- `r3akt-mission-wire`: `MecpDecodedExtras::app_designator` and the shared MECP
+  v1.6.0 event codes that were missing from `mecp_event_label`.
+
+### Fixed
+
+- `r3akt-mission-wire`: a MECP message with a private-use `U` code, or another
+  unknown but well-formed code, is now valid and keeps its severity and codes.
+  `U` codes give no unknown-code warning; other unknown codes still do.
+  `fixtures/rch/mission/mecp_structured_event.json` covers this.
+
 ### Compatibility
 
 - REM is the first adoption priority for runtime-shaped APIs.

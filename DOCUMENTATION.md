@@ -703,6 +703,41 @@ Next recommended step:
 
 - review and publish the baseline when requested
 
+### 2026-12-27 - Session 009
+
+Milestone:
+
+- none; maintenance fix after P7
+
+Objective:
+
+- decode MECP v1.6.0 private-use `U` codes and other unknown but well-formed
+  codes instead of rejecting the whole message
+
+Files touched:
+
+- `crates/r3akt-mission-wire/src/lib.rs`
+- `fixtures/rch/mission/mecp_structured_event.json`
+- `CHANGELOG.md`
+- `DOCUMENTATION.md`
+
+Outcome:
+
+- `U` is labelled "Private Use", its codes give no warning, and the app
+  designator is exposed as an optional extra
+- event labels cover every code in MECP v1.6.0 `languages/en.json`; the wording
+  of existing labels is unchanged
+- `is_mecp_category_code` stays public and accepts `U`; the decoder no longer
+  uses it
+
+Validation:
+
+- see `2026-12-27` in the validation history
+
+Next recommended step:
+
+- close the other MECP v1.6.0 gaps (durations, punctuation boundaries)
+
 ---
 
 ## Decision log
@@ -968,6 +1003,26 @@ Notes:
 - P7 did not change shared crate runtime behavior
 - fixture compatibility is now an explicit CI step
 - versioning and adoption policy is documented for REM-first consumption
+
+### 2026-12-27
+
+Milestone:
+
+- maintenance: MECP private-use codes
+
+Commands:
+
+- `cargo fmt --all -- --check`
+- `cargo check --workspace --all-targets`
+- `cargo +1.85 check --workspace --all-targets`
+- `cargo test --workspace fixtures`
+- `cargo test --workspace`
+- `cargo metadata --no-deps --format-version 1`
+- `git diff --check`
+
+Result:
+
+- pass
 
 ---
 
