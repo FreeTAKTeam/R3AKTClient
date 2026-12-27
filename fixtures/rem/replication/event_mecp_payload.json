@@ -24,6 +24,14 @@
     "verbose_body": "MECP/2/P01 legacy",
     "verbose_content": "MECP/2/P01 legacy"
   },
+  "round_trips": [
+    { "content": "MECP/2/P01 stranded near bridge", "body": "P01 stranded near bridge" },
+    { "content": "MECP/2/U04 rem", "body": "U04 rem" },
+    { "content": "MECP/2/M01 T03", "body": "M01 T03" },
+    { "content": "MECP/1/P01 stranded", "body": "MECP/1/P01 stranded" },
+    { "content": "Bridge closed near rally point", "body": "Bridge closed near rally point" },
+    { "content": "Fire", "body": "Fire" }
+  ],
   "default_mission": {
     "compact_value": 0,
     "expanded_uid": "r3akt-default-mission"
